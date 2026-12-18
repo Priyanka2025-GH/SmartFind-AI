@@ -1,0 +1,992 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | SmartFind AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 240px;
+            height: 100vh;
+            background: #111827;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #8da2ff;
+            margin-bottom: 40px;
+        }
+
+        .sidebar p {
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 7px;
+            color: #d1d5db;
+            cursor: pointer;
+        }
+
+        .sidebar p.active,
+        .sidebar p:hover {
+            background: #3448a5;
+            color: white;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 26px;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .welcome {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            margin-bottom: 8px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .stat-card h3 {
+            color: #777;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card p {
+            font-size: 30px;
+            font-weight: bold;
+            color: #3448a5;
+        }
+
+        .data-section {
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .section-header h2 {
+            font-size: 22px;
+        }
+
+        .refresh-btn {
+            background: #3448a5;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f4f6fb;
+            color: #444;
+        }
+
+        .status-select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .update-btn {
+            background: #198754;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin-top: 7px;
+            cursor: pointer;
+        }
+
+        .update-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .product-image {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            border-radius: 6px;
+            background: #f4f6fb;
+        }
+
+        .message {
+            margin-top: 15px;
+            color: #555;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        @media(max-width: 800px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">SmartFind AI</div>
+
+        <p class="active" onclick="showDashboard()">
+            Dashboard
+        </p>
+
+        <p onclick="scrollToProducts()">
+            Products
+        </p>
+
+        <p onclick="scrollToCustomers()">
+            Customers
+        </p>
+
+        <p onclick="scrollToOrders()">
+            Orders
+        </p>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <h1>Admin Dashboard</h1>
+
+            <button class="logout-btn" onclick="adminLogout()">
+                Logout
+            </button>
+        </div>
+
+        <section class="welcome">
+            <h2>Welcome, Admin!</h2>
+            <p>Manage your SmartFind AI shopping platform.</p>
+        </section>
+
+        <!-- DASHBOARD STATISTICS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Products</h3>
+                <p id="totalProducts">Loading...</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <p id="totalUsers">Loading...</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Orders</h3>
+                <p id="totalOrders">Loading...</p>
+            </div>
+
+        </section>
+
+        <!-- PRODUCTS MANAGEMENT -->
+
+        <section class="data-section" id="productsSection">
+
+            <div class="section-header">
+                <h2>Products Management</h2>
+
+                <button class="refresh-btn" onclick="loadProducts()">
+                    Refresh Products
+                </button>
+            </div>
+
+            <div class="table-container">
+
+                <table style="min-width:900px;">
+
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Image</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Brand</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productsTableBody">
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                Loading Products...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="message" id="productsMessage"></p>
+
+        </section>
+
+        <!-- CUSTOMERS MANAGEMENT -->
+
+        <section class="data-section" id="customersSection">
+
+            <div class="section-header">
+                <h2>Customers Management</h2>
+
+                <button class="refresh-btn" onclick="loadCustomers()">
+                    Refresh Customers
+                </button>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Customer ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Registration Date</th>
+                            <th>Total Orders</th>
+                            <th>Total Spent</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="customersTableBody">
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                Loading Customers...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="message" id="customersMessage"></p>
+
+        </section>
+
+        <!-- ORDERS MANAGEMENT -->
+
+        <section class="data-section" id="ordersSection">
+
+            <div class="section-header">
+                <h2>Orders Management</h2>
+
+                <button class="refresh-btn" onclick="loadOrders()">
+                    Refresh Orders
+                </button>
+            </div>
+
+            <div class="table-container">
+
+                <table style="min-width:1150px;">
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Products</th>
+                            <th>Amount</th>
+                            <th>Phone</th>
+                            <th>Shipping Address</th>
+                            <th>Payment</th>
+                            <th>Order Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ordersTableBody">
+                        <tr>
+                            <td colspan="10" class="empty-message">
+                                Loading Orders...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="message" id="ordersMessage"></p>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        // ======================================
+        // DASHBOARD STATISTICS
+        // ======================================
+
+        async function loadDashboardStats() {
+
+            try {
+
+                const response = await fetch("/api/admin/stats");
+                const result = await response.json();
+
+                if (response.status === 401) {
+                    window.location.href = "/admin/login";
+                    return;
+                }
+
+                if (result.success) {
+
+                    document.getElementById("totalProducts").textContent =
+                        result.total_products;
+
+                    document.getElementById("totalUsers").textContent =
+                        result.total_users;
+
+                    document.getElementById("totalOrders").textContent =
+                        result.total_orders;
+
+                }
+
+            } catch (error) {
+                console.error("Dashboard Stats Error:", error);
+            }
+        }
+
+
+        // ======================================
+        // LOAD PRODUCTS
+        // ======================================
+
+        async function loadProducts() {
+
+            const tableBody =
+                document.getElementById("productsTableBody");
+
+            const message =
+                document.getElementById("productsMessage");
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty-message">
+                        Loading Products...
+                    </td>
+                </tr>
+            `;
+
+            message.textContent = "";
+
+            try {
+
+                const response = await fetch("/api/admin/products");
+                const result = await response.json();
+
+                if (response.status === 401) {
+                    window.location.href = "/admin/login";
+                    return;
+                }
+
+                if (!result.success) {
+
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                ${escapeHTML(result.message)}
+                            </td>
+                        </tr>
+                    `;
+
+                    return;
+                }
+
+                if (!result.products || result.products.length === 0) {
+
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                No Products Found.
+                            </td>
+                        </tr>
+                    `;
+
+                    return;
+                }
+
+                tableBody.innerHTML = "";
+
+                result.products.forEach(product => {
+
+                    const row = document.createElement("tr");
+
+                    const imageCell = product.image_url
+                        ? `<img class="product-image"
+                                src="${escapeHTML(product.image_url)}"
+                                alt="Product"
+                                onerror="this.style.display='none'">`
+                        : "No Image";
+
+                    row.innerHTML = `
+
+                        <td>#${escapeHTML(product.product_id)}</td>
+
+                        <td>${imageCell}</td>
+
+                        <td>${escapeHTML(product.product_name)}</td>
+
+                        <td>${escapeHTML(product.category_name || "N/A")}</td>
+
+                        <td>${escapeHTML(product.brand || "N/A")}</td>
+
+                        <td>₹${Number(product.price || 0).toFixed(2)}</td>
+
+                    `;
+
+                    tableBody.appendChild(row);
+
+                });
+
+                message.textContent =
+                    `Showing ${result.total_products} products.`;
+
+            } catch (error) {
+
+                console.error("Load Products Error:", error);
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            Unable to load products.
+                        </td>
+                    </tr>
+                `;
+
+            }
+        }
+
+
+        // ======================================
+        // LOAD CUSTOMERS
+        // ======================================
+
+        async function loadCustomers() {
+
+            const tableBody =
+                document.getElementById("customersTableBody");
+
+            const message =
+                document.getElementById("customersMessage");
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty-message">
+                        Loading Customers...
+                    </td>
+                </tr>
+            `;
+
+            message.textContent = "";
+
+            try {
+
+                const response = await fetch("/api/admin/customers");
+                const result = await response.json();
+
+                if (response.status === 401) {
+                    window.location.href = "/admin/login";
+                    return;
+                }
+
+                if (!result.success) {
+
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                ${escapeHTML(result.message)}
+                            </td>
+                        </tr>
+                    `;
+
+                    return;
+                }
+
+                if (!result.customers || result.customers.length === 0) {
+
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                No Customers Found.
+                            </td>
+                        </tr>
+                    `;
+
+                    message.textContent = "Total Customers: 0";
+                    return;
+                }
+
+                tableBody.innerHTML = "";
+
+                result.customers.forEach(customer => {
+
+                    const row = document.createElement("tr");
+
+                    row.innerHTML = `
+
+                        <td>#${escapeHTML(customer.user_id)}</td>
+
+                        <td>${escapeHTML(customer.full_name)}</td>
+
+                        <td>${escapeHTML(customer.email)}</td>
+
+                        <td>${escapeHTML(customer.created_at)}</td>
+
+                        <td>${Number(customer.total_orders || 0)}</td>
+
+                        <td>₹${Number(customer.total_spent || 0).toFixed(2)}</td>
+
+                    `;
+
+                    tableBody.appendChild(row);
+
+                });
+
+                message.textContent =
+                    `Showing ${result.total_customers} customers.`;
+
+            } catch (error) {
+
+                console.error("Load Customers Error:", error);
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            Unable to load customers.
+                        </td>
+                    </tr>
+                `;
+
+            }
+        }
+
+
+        // ======================================
+        // LOAD ORDERS
+        // ======================================
+
+        async function loadOrders() {
+
+            const tableBody =
+                document.getElementById("ordersTableBody");
+
+            const message =
+                document.getElementById("ordersMessage");
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="10" class="empty-message">
+                        Loading Orders...
+                    </td>
+                </tr>
+            `;
+
+            message.textContent = "";
+
+            try {
+
+                const response = await fetch("/api/admin/orders");
+                const result = await response.json();
+
+                if (response.status === 401) {
+                    window.location.href = "/admin/login";
+                    return;
+                }
+
+                if (!result.success) {
+
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="10" class="empty-message">
+                                ${escapeHTML(result.message)}
+                            </td>
+                        </tr>
+                    `;
+
+                    return;
+                }
+
+                if (!result.orders || result.orders.length === 0) {
+
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="10" class="empty-message">
+                                No Orders Found.
+                            </td>
+                        </tr>
+                    `;
+
+                    return;
+                }
+
+                tableBody.innerHTML = "";
+
+                result.orders.forEach(order => {
+
+                    const row = document.createElement("tr");
+
+                    row.innerHTML = `
+
+                        <td>#${escapeHTML(order.order_id)}</td>
+
+                        <td>${escapeHTML(order.full_name)}</td>
+
+                        <td>${escapeHTML(order.email)}</td>
+
+                        <td>${escapeHTML(order.products || "No Products")}</td>
+
+                        <td>₹${Number(order.total_amount).toFixed(2)}</td>
+
+                        <td>${escapeHTML(order.phone)}</td>
+
+                        <td>${escapeHTML(order.shipping_address)}</td>
+
+                        <td>
+                            ${escapeHTML(order.payment_method)}
+                            <br>
+                            ${escapeHTML(order.payment_status)}
+                        </td>
+
+                        <td>
+
+                            <select
+                                class="status-select"
+                                id="status-${Number(order.order_id)}">
+
+                                <option value="Pending">Pending</option>
+                                <option value="Processing">Processing</option>
+                                <option value="Shipped">Shipped</option>
+                                <option value="Delivered">Delivered</option>
+                                <option value="Cancelled">Cancelled</option>
+
+                            </select>
+
+                        </td>
+
+                        <td>
+
+                            <button
+                                class="update-btn"
+                                id="update-${Number(order.order_id)}"
+                                onclick="updateOrderStatus(${Number(order.order_id)})">
+
+                                Update
+
+                            </button>
+
+                        </td>
+
+                    `;
+
+                    tableBody.appendChild(row);
+
+                    document.getElementById(
+                        `status-${Number(order.order_id)}`
+                    ).value = order.order_status;
+
+                });
+
+                message.textContent =
+                    `Showing ${result.total_orders} orders.`;
+
+            } catch (error) {
+
+                console.error("Load Orders Error:", error);
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="10" class="empty-message">
+                            Unable to load orders.
+                        </td>
+                    </tr>
+                `;
+
+            }
+        }
+
+
+        // ======================================
+        // UPDATE ORDER STATUS
+        // ======================================
+
+        async function updateOrderStatus(orderId) {
+
+            const select = document.getElementById(
+                `status-${orderId}`
+            );
+
+            const button = document.getElementById(
+                `update-${orderId}`
+            );
+
+            const newStatus = select.value;
+
+            button.disabled = true;
+            button.textContent = "Updating...";
+
+            try {
+
+                const response = await fetch(
+                    `/api/admin/orders/${orderId}/status`,
+                    {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            order_status: newStatus
+                        })
+                    }
+                );
+
+                const result = await response.json();
+
+                if (response.status === 401) {
+                    window.location.href = "/admin/login";
+                    return;
+                }
+
+                if (result.success) {
+
+                    alert("Order status updated successfully!");
+
+                    await loadOrders();
+                    await loadDashboardStats();
+
+                } else {
+
+                    alert(result.message);
+
+                }
+
+            } catch (error) {
+
+                console.error("Update Status Error:", error);
+                alert("Unable to update order status.");
+
+            } finally {
+
+                button.disabled = false;
+                button.textContent = "Update";
+
+            }
+        }
+
+
+        // ======================================
+        // ESCAPE HTML
+        // ======================================
+
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, function(char) {
+
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[char];
+
+            });
+        }
+
+
+        // ======================================
+        // SIDEBAR NAVIGATION
+        // ======================================
+
+        function showDashboard() {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+        function scrollToProducts() {
+
+            document.getElementById("productsSection").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+        function scrollToCustomers() {
+
+            document.getElementById("customersSection").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+        function scrollToOrders() {
+
+            document.getElementById("ordersSection").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+
+        // ======================================
+        // ADMIN LOGOUT
+        // ======================================
+
+        async function adminLogout() {
+
+            try {
+
+                const response = await fetch("/api/admin/logout", {
+                    method: "POST"
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    window.location.href = "/admin/login";
+                } else {
+                    alert(result.message);
+                }
+
+            } catch (error) {
+
+                alert("Logout failed. Please try again.");
+
+            }
+        }
+
+
+        // ======================================
+        // START DASHBOARD
+        // ======================================
+
+        loadDashboardStats();
+        loadProducts();
+        loadCustomers();
+        loadOrders();
+
+    </script>
+
+</body>
+</html>

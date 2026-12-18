@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartFind AI | Smart Shopping Experience</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <div class="logo">
+        <i class="fas fa-bag-shopping"></i>
+        SmartFind <span>AI</span>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#products">Products</a>
+        <a href="#recommendations">Recommendations</a>
+        <a href="#assistant">AI Assistant</a>
+    </nav>
+
+    <!-- AUTH ACTIONS -->
+    <div id="authActions" style="display:flex; align-items:center; gap:10px;">
+
+        <a href="/auth?mode=login"
+           style="background:#3448a5;color:white;padding:11px 18px;border-radius:7px;text-decoration:none;font-weight:600;">
+            Login
+        </a>
+
+        <a href="/auth?mode=register"
+           style="background:#198754;color:white;padding:11px 18px;border-radius:7px;text-decoration:none;font-weight:600;">
+            Register
+        </a>
+
+    </div>
+
+    <!-- USER GREETING -->
+    <div id="userGreeting" style="display:none; align-items:center; gap:10px;">
+
+        <span id="userName"
+              style="font-weight:600;color:#3448a5;">
+        </span>
+
+        <button id="logoutButton"
+                style="background:#dc3545;color:white;padding:11px 18px;border:none;border-radius:7px;cursor:pointer;font-weight:600;">
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            <i class="fas fa-sparkles"></i>
+            AI POWERED SMART SHOPPING
+        </span>
+
+        <h1>
+            Discover Smarter.
+            <br>
+            Shop <span>Better.</span>
+        </h1>
+
+        <p>
+            Your intelligent shopping companion.
+            Discover amazing products, explore personalized
+            recommendations and get AI-powered shopping advice.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#products" class="hero-btn">
+                Explore Products
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+            <a href="#assistant" class="hero-secondary-btn">
+                <i class="fas fa-robot"></i>
+                Ask AI Assistant
+            </a>
+
+        </div>
+
+        <div class="hero-features">
+
+            <div>
+                <i class="fas fa-check-circle"></i>
+                Smart Recommendations
+            </div>
+
+            <div>
+                <i class="fas fa-check-circle"></i>
+                AI Shopping Assistant
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="hero-card hero-card-main">
+
+            <div class="hero-icon">
+                <i class="fas fa-wand-magic-sparkles"></i>
+            </div>
+
+            <h3>Smart Shopping</h3>
+
+            <p>Find products that match your interests.</p>
+
+            <div class="hero-card-bottom">
+                <span>Powered by AI</span>
+                <i class="fas fa-arrow-up-right-from-square"></i>
+            </div>
+
+        </div>
+
+        <div class="floating-card floating-card-one">
+            <i class="fas fa-brain"></i>
+            AI Recommendations
+        </div>
+
+        <div class="floating-card floating-card-two">
+            <i class="fas fa-bolt"></i>
+            Smart Discovery
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SEARCH SECTION -->
+<section class="search-section">
+
+    <div class="search-heading">
+        <span class="section-tag">SMART SEARCH</span>
+        <h2>Find Your Perfect Product</h2>
+        <p>Search across multiple product categories.</p>
+    </div>
+
+    <div class="search-box">
+
+        <i class="fas fa-search search-icon"></i>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search laptops, fashion, beauty products..."
+        >
+
+        <button id="searchButton">
+            Search <i class="fas fa-arrow-right"></i>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PRODUCTS SECTION -->
+<section id="products" class="section">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-tag">OUR COLLECTION</span>
+            <h2>Explore Products</h2>
+            <p>Discover products across different categories.</p>
+        </div>
+
+        <span class="section-icon">
+            <i class="fas fa-store"></i>
+        </span>
+
+    </div>
+
+    <div id="productContainer" class="product-grid">
+        <p>Loading products...</p>
+    </div>
+
+</section>
+
+
+<!-- RECOMMENDATIONS SECTION -->
+<section id="recommendations" class="recommendation-section">
+
+    <div class="section">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-tag">MADE FOR YOU</span>
+                <h2>Personalized Recommendations</h2>
+
+                <p>
+                    AI-powered suggestions based on your
+                    shopping interests and activity.
+                </p>
+            </div>
+
+            <span class="section-icon">
+                <i class="fas fa-wand-magic-sparkles"></i>
+            </span>
+
+        </div>
+
+        <div id="recommendationContainer" class="product-grid">
+            <p>Loading recommendations...</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- AI ASSISTANT SECTION -->
+<section id="assistant" class="assistant-section">
+
+    <div class="assistant-heading">
+
+        <span class="section-tag">YOUR AI COMPANION</span>
+
+        <h2>Meet Your Smart Shopping Assistant</h2>
+
+        <p>
+            Have questions? Get intelligent shopping suggestions
+            and product advice powered by Gemini AI.
+        </p>
+
+    </div>
+
+    <div class="chat-box">
+
+        <div class="chat-header">
+
+            <div class="chat-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+
+            <div class="chat-title">
+                <h3>SmartFind AI</h3>
+                <span>
+                    <i class="fas fa-circle"></i>
+                    AI Assistant
+                </span>
+            </div>
+
+            <span class="chat-status">ONLINE</span>
+
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+
+            <p class="bot-message">
+                Hello! Welcome to SmartFind AI.
+
+                I can help you discover products, compare items
+                and find the best products according to your budget.
+
+                How can I help you today?
+            </p>
+
+        </div>
+
+        <div class="chat-input">
+
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask your shopping question..."
+            >
+
+            <button id="sendButton">
+                <i class="fas fa-paper-plane"></i>
+                Send
+            </button>
+
+        </div>
+
+        <p class="chat-note">
+            <i class="fas fa-sparkles"></i>
+            Powered by Gemini AI
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+
+            <div class="logo">
+                <i class="fas fa-bag-shopping"></i>
+                SmartFind <span>AI</span>
+            </div>
+
+            <p>
+                Making product discovery smarter with
+                Artificial Intelligence.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="#">Home</a>
+            <a href="#products">Products</a>
+            <a href="#recommendations">Recommendations</a>
+            <a href="#assistant">AI Assistant</a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            © 2026 SmartFind AI.
+            AI-Powered Multi-Category Product Discovery System.
+        </p>
+    </div>
+
+</footer>
+
+
+<script src="/static/js/script.js"></script>
+
+</body>
+</html>

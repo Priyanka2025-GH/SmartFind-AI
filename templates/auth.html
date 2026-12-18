@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Register | SmartFind AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #101828, #3448a5);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 27px;
+            font-weight: bold;
+            color: #3448a5;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            background: #f0f2f8;
+            border-radius: 8px;
+            padding: 5px;
+        }
+
+        .tabs button {
+            width: 50%;
+            padding: 11px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            background: transparent;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .tabs button.active {
+            background: #3448a5;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #3448a5;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #3448a5;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            background: #253783;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #3448a5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="logo">SmartFind AI</div>
+
+        <p class="subtitle">
+            Your Smart Shopping Companion
+        </p>
+
+        <div class="tabs">
+
+            <button id="loginTab" class="active"
+                type="button" onclick="showLogin()">
+                Login
+            </button>
+
+            <button id="registerTab"
+                type="button" onclick="showRegister()">
+                Register
+            </button>
+
+        </div>
+
+
+        <!-- LOGIN FORM -->
+
+        <form id="loginForm">
+
+            <div class="form-group">
+
+                <label>Email Address</label>
+
+                <input type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <input type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required>
+
+            </div>
+
+            <button type="submit" class="submit-btn" id="loginButton">
+                Login
+            </button>
+
+            <p id="loginMessage" class="message"></p>
+
+        </form>
+
+
+        <!-- REGISTER FORM -->
+
+        <form id="registerForm" class="hidden">
+
+            <div class="form-group">
+
+                <label>Full Name</label>
+
+                <input type="text"
+                    id="fullName"
+                    placeholder="Enter your full name"
+                    maxlength="100"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Email Address</label>
+
+                <input type="email"
+                    id="registerEmail"
+                    placeholder="Enter your email"
+                    maxlength="150"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <input type="password"
+                    id="registerPassword"
+                    placeholder="Minimum 8 characters"
+                    minlength="8"
+                    required>
+
+            </div>
+
+            <button type="submit"
+                class="submit-btn"
+                id="registerButton">
+
+                Create Account
+
+            </button>
+
+            <p id="registerMessage" class="message"></p>
+
+        </form>
+
+
+        <a href="/" class="back-link">
+            ← Back to Home
+        </a>
+        
+        <div style="
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid #eee;
+        ">
+            <p style="color: #777; font-size: 14px; margin-bottom: 8px;">
+                Are you an Administrator?
+            </p>
+
+            <a href="/admin/login" style="
+                color: #3448a5;
+                font-weight: bold;
+                text-decoration: none;
+                font-size: 15px;
+            ">
+                Admin Login
+            </a>
+        </div>
+    </div>
+
+
+    <script>
+
+        // ======================================
+        // SHOW LOGIN FORM
+        // ======================================
+
+        function showLogin() {
+
+            document.getElementById("loginForm")
+                .classList.remove("hidden");
+
+            document.getElementById("registerForm")
+                .classList.add("hidden");
+
+            document.getElementById("loginTab")
+                .classList.add("active");
+
+            document.getElementById("registerTab")
+                .classList.remove("active");
+
+        }
+
+
+        // ======================================
+        // SHOW REGISTER FORM
+        // ======================================
+
+        function showRegister() {
+
+            document.getElementById("registerForm")
+                .classList.remove("hidden");
+
+            document.getElementById("loginForm")
+                .classList.add("hidden");
+
+            document.getElementById("registerTab")
+                .classList.add("active");
+
+            document.getElementById("loginTab")
+                .classList.remove("active");
+
+        }
+
+
+        // ======================================
+        // CHECK URL PARAMETER
+        // ======================================
+
+        const urlParams = new URLSearchParams(window.location.search);
+
+        const mode = urlParams.get("mode");
+
+        if (mode === "register") {
+            showRegister();
+        } else {
+            showLogin();
+        }
+
+
+        // ======================================
+        // USER REGISTRATION
+        // ======================================
+
+        document.getElementById("registerForm")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                const button =
+                    document.getElementById("registerButton");
+
+                const message =
+                    document.getElementById("registerMessage");
+
+                button.disabled = true;
+                button.textContent = "Creating Account...";
+
+                message.textContent = "";
+
+                try {
+
+                    const response = await fetch("/api/auth/register", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            full_name:
+                                document.getElementById("fullName").value,
+
+                            email:
+                                document.getElementById("registerEmail").value,
+
+                            password:
+                                document.getElementById("registerPassword").value
+
+                        })
+
+                    });
+
+                    const result = await response.json();
+
+                    message.textContent = result.message;
+
+                    message.style.color =
+                        result.success ? "green" : "red";
+
+                    if (result.success) {
+
+                        document.getElementById("registerForm").reset();
+
+                        showLogin();
+
+                        document.getElementById("loginMessage").textContent =
+                            "Registration successful. Please login.";
+
+                        document.getElementById("loginMessage").style.color =
+                            "green";
+
+                    }
+
+                } catch (error) {
+
+                    message.textContent =
+                        "Unable to connect to server.";
+
+                    message.style.color = "red";
+
+                } finally {
+
+                    button.disabled = false;
+                    button.textContent = "Create Account";
+
+                }
+
+            });
+
+
+        // ======================================
+        // COMMON LOGIN - ADMIN + CUSTOMER
+        // ======================================
+
+        document.getElementById("loginForm")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                const button =
+                    document.getElementById("loginButton");
+
+                const message =
+                    document.getElementById("loginMessage");
+
+                button.disabled = true;
+                button.textContent = "Logging in...";
+
+                message.textContent = "";
+
+                try {
+
+                    const response = await fetch("/api/auth/login", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            email:
+                                document.getElementById("loginEmail").value,
+
+                            password:
+                                document.getElementById("loginPassword").value
+
+                        })
+
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+
+                        message.textContent = result.message;
+                        message.style.color = "green";
+
+                        // ADMIN LOGIN
+
+                        if (result.role === "admin") {
+
+                            window.location.href = "/admin/dashboard";
+
+                        }
+
+                        // CUSTOMER LOGIN
+
+                        else if (result.role === "user") {
+
+                            window.location.href = "/";
+
+                        }
+
+                    } else {
+
+                        message.textContent = result.message;
+                        message.style.color = "red";
+
+                    }
+
+                } catch (error) {
+
+                    message.textContent =
+                        "Unable to connect to server.";
+
+                    message.style.color = "red";
+
+                } finally {
+
+                    button.disabled = false;
+                    button.textContent = "Login";
+
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>

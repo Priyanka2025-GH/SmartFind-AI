@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | SmartFind AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #101828, #3448a5);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 27px;
+            font-weight: bold;
+            color: #3448a5;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .admin-icon {
+            text-align: center;
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #3448a5;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            background: #3448a5;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #253783;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 17px;
+            font-size: 14px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #3448a5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="admin-icon">🔐</div>
+
+        <div class="logo">SmartFind AI</div>
+
+        <p class="subtitle">Administrator Login Panel</p>
+
+        <form id="adminLoginForm">
+
+            <div class="form-group">
+                <label>Username</label>
+                <input
+                    type="text"
+                    id="adminUsername"
+                    placeholder="Enter admin username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="Enter admin password"
+                    required
+                >
+            </div>
+
+            <button type="submit" id="loginButton">
+                Admin Login
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <a href="/auth?mode=login" class="back-link">
+            ← Back to Login
+        </a>
+
+    </div>
+
+    <script>
+        document.getElementById("adminLoginForm")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                const button =
+                    document.getElementById("loginButton");
+
+                const message =
+                    document.getElementById("message");
+
+                button.disabled = true;
+                button.textContent = "Logging in...";
+                message.textContent = "";
+
+                try {
+
+                    const response = await fetch("/api/admin/login", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            username: document.getElementById("adminUsername").value,
+                            password: document.getElementById("adminPassword").value
+                        })
+                    });
+
+                    const result = await response.json();
+
+                    message.textContent = result.message;
+                    message.style.color =
+                        result.success ? "green" : "red";
+
+                    if (result.success) {
+                        window.location.href = "/admin/dashboard";
+                    }
+
+                } catch (error) {
+
+                    message.textContent =
+                        "Unable to connect to server.";
+
+                    message.style.color = "red";
+
+                } finally {
+
+                    button.disabled = false;
+                    button.textContent = "Admin Login";
+
+                }
+            });
+    </script>
+
+</body>
+</html>
